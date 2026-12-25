@@ -1,0 +1,46 @@
+/* The day dial, the Today layout and the week chart. */
+.hero { display: grid; grid-template-columns: minmax(320px, 1.2fr) minmax(300px, 1fr); gap: var(--t-s6); align-items: center; }
+.hero > .stack:last-child { gap: var(--t-s4); }
+/* The figures are set as type on the page, so the dial stays the one object. */
+.hero .stats { grid-template-columns: 1fr 1fr; gap: 0; background: none; border: 0; border-radius: 0; }
+.hero .stats div { background: none; padding: var(--t-s3) 0 var(--t-s4) var(--t-s4); border-left: 2px solid var(--t-line); margin-bottom: var(--t-s4); }
+.hero .stats strong { font-size: 36px; line-height: 44px; }
+.hero .stats div:first-child { border-left-color: var(--t-signal); }
+@media (max-width: 1000px) { .hero { grid-template-columns: 1fr; } }
+.dial-stage { align-items: center; justify-content: center; padding: var(--t-s2) 0; }
+.dial-stage .dial { max-width: clamp(300px, calc(100vh - 240px), 520px); }
+.dial-stage .dial::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(circle, var(--t-glow) 0 26%, transparent 66%); }
+.dial-stage .dial svg { position: relative; }
+
+.dial { position: relative; width: 100%; max-width: 430px; aspect-ratio: 1; }
+.dial svg { width: 100%; height: 100%; overflow: visible; }
+.dial .bands circle { fill: none; stroke: var(--t-accent); }
+.dial .track { fill: none; stroke: var(--t-raised); stroke-width: 26; }
+.dial .tick { stroke: var(--t-line-strong); stroke-width: 1; }
+.dial .tick.major { stroke: var(--t-muted); stroke-width: 2; }
+.dial text { fill: var(--t-muted); font: 500 11px var(--t-font-num); }
+.dial .arc { fill: none; stroke-width: 26; cursor: pointer; transition: stroke-width var(--t-ui) var(--t-ease), opacity var(--t-ui) var(--t-ease); }
+.dial .arc.away { stroke: var(--t-line); stroke-width: 8; }
+.dial svg:has(.arc:hover) .arc { opacity: .35; }
+.dial svg .arc:hover { opacity: 1; stroke-width: 34; }
+.dial .session { fill: none; stroke: var(--t-signal); stroke-width: 3; stroke-linecap: round; }
+.dial .sweep { fill: none; stroke: white; stroke-width: 44; stroke-dasharray: 1; stroke-dashoffset: 0; animation: sweep 1.1s var(--t-ease); }
+@keyframes sweep { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.dial .now line { stroke: var(--t-signal); stroke-width: 2; }
+.dial .now circle { fill: var(--t-signal); }
+.dial .now .pulse { fill: none; stroke: var(--t-signal); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-out infinite; }
+.dial .now.paused * { stroke: var(--t-warn); animation: none; }
+.dial .now.paused circle:not(.pulse) { fill: var(--t-warn); }
+@keyframes pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+.dial-center { position: absolute; inset: 27%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+.dial-center strong { font-family: var(--t-font-num); font-size: clamp(24px, 3.4vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -.06em; }
+.dial-center span { max-width: 100%; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--t-s4); font-size: 12px; color: var(--t-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--t-s3); height: 190px; }
+.week > div { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px; justify-items: center; }
+.column { width: 100%; max-width: 44px; height: 100%; display: flex; flex-direction: column-reverse; gap: 2px; background: linear-gradient(0deg, var(--t-raised), transparent); border-radius: var(--t-r3); overflow: hidden; }
+.column span { display: block; flex: none; transform-origin: bottom; animation: lift 700ms var(--t-ease); transition: filter var(--t-fast) var(--t-ease); }
+.column span:hover { filter: brightness(1.25); }
+@keyframes lift { from { transform: scaleY(0); } }

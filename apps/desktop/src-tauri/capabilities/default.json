@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "The main window calls only Tempo's own commands.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

@@ -1,0 +1,30 @@
+# Dependencies and builds
+node_modules/
+target/
+dist/
+.next/
+__pycache__/
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+
+# Local data: never commit activity data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.log
+exports/
+
+# Local tooling
+.claude/settings.local.json
+.claude/worktrees/
+.DS_Store
+smoke/
+gen/

@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["crates/tempo-core", "crates/tempo-platform", "apps/desktop/src-tauri", "apps/server"]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+publish = false
+
+[profile.dev]
+debug = 0
+
+# Picture encoding is unusably slow unoptimised.
+[profile.dev.package.image]
+opt-level = 3
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1

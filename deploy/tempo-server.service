@@ -1,0 +1,24 @@
+[Unit]
+Description=Tempo team server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tempo
+Group=tempo
+# Holds TEMPO_ADMIN_PASSWORD=... and any other settings. Keep it readable by root only.
+EnvironmentFile=/etc/tempo-server.env
+Environment=TEMPO_DATA=/var/lib/tempo
+ExecStart=/usr/local/bin/tempo-server
+StateDirectory=tempo
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+# Replace the name with your own. Caddy obtains the certificate and keeps the Host header,
+# which the dashboard needs in order to accept its own forms.
+team.example.com {
+	reverse_proxy 127.0.0.1:8787
+}

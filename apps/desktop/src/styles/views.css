@@ -1,0 +1,70 @@
+/* Panels, lists, tables and charts shared by the views. */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--t-s4); align-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: var(--t-s4); align-items: start; }
+@media (max-width: 1100px) { .split { grid-template-columns: 1fr; } }
+.panel { background: linear-gradient(180deg, var(--t-sheen), transparent 56px), var(--t-surface); border-radius: var(--t-r4); box-shadow: 0 1px 0 var(--t-sheen) inset, 0 12px 32px -24px var(--t-shadow); padding: var(--t-s5); display: flex; flex-direction: column; gap: var(--t-s3); min-width: 0; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--t-s3); }
+.empty { color: var(--t-muted); padding: var(--t-s3) 0; text-align: center; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--t-line); border: 1px solid var(--t-line); border-radius: var(--t-r4); overflow: hidden; }
+.stats div { padding: var(--t-s4) var(--t-s5); background: var(--t-surface); }
+.stats strong { display: block; font-family: var(--t-font-num); font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; }
+
+.ribbon { position: relative; height: 52px; border-radius: var(--t-r3); overflow: hidden; background: var(--t-bg); animation: wipe 900ms var(--t-ease); }
+.ribbon span { position: absolute; top: 0; bottom: 0; min-width: 1px; transition: filter var(--t-fast) var(--t-ease); }
+.ribbon span:hover { filter: brightness(1.25); }
+.hatch { background: var(--t-fnone); }
+.idle { background: var(--t-line); }
+.ticks { display: flex; justify-content: space-between; margin-top: -4px; }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.bars > div { display: grid; grid-template-columns: minmax(80px, 180px) minmax(40px, 1fr) 64px auto; gap: var(--t-s3); align-items: center; padding: 9px 0; border-top: 1px solid var(--t-line); }
+.bars > div:first-child { border-top: 0; }
+.bars select { width: 170px; }
+.bar { height: 6px; background: var(--t-line); border-radius: 99px; overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 99px; transform-origin: left; animation: grow 700ms var(--t-ease); }
+@keyframes grow { from { transform: scaleX(0); } }
+.app-name::before { content: attr(data-initial); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 10px; border-radius: 8px; background: var(--t-raised); color: var(--t-accent-text); font-weight: 800; text-transform: uppercase; }
+
+.review { display: grid; grid-template-columns: 68px minmax(0, 1fr) 150px; gap: var(--t-s3); align-items: center; border-top: 1px solid var(--t-line); padding-top: var(--t-s3); }
+
+.block { position: relative; display: grid; grid-template-columns: 132px 52px minmax(0, 1fr) 92px 80px; gap: var(--t-s2); font-size: 13px; align-items: center; padding: 9px var(--t-s2) 9px var(--t-s4); border-radius: var(--t-r3); cursor: pointer; transition: background var(--t-fast) var(--t-ease), transform var(--t-fast) var(--t-ease); }
+.block::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--spine, var(--t-line)); }
+.block:hover { background: var(--t-raised); transform: translateX(2px); }
+.block[aria-selected="true"] { background: var(--t-raised); box-shadow: inset 0 0 0 1px var(--t-accent); }
+.titles { user-select: text; overflow-wrap: anywhere; }
+
+.line { display: flex; justify-content: space-between; align-items: center; gap: var(--t-s3); border-top: 1px solid var(--t-line); padding-top: var(--t-s3); }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; background: var(--t-raised); border-radius: 99px; padding: 2px 10px; white-space: nowrap; }
+.tag button { background: none; border: 0; cursor: pointer; min-width: 20px; color: var(--t-muted); }
+.tag button:hover { color: var(--t-error); }
+.swatch { width: 24px; height: 24px; border-radius: 99px; border: 3px solid var(--t-surface); box-shadow: 0 0 0 1px transparent; cursor: pointer; transition: transform var(--t-fast) var(--t-ease), box-shadow var(--t-fast) var(--t-ease); }
+.swatch:hover { transform: scale(1.12); }
+.swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--t-text); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px var(--t-s2); border-top: 1px solid var(--t-line); }
+th { white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--t-muted); border-top: 0; }
+tbody tr { transition: background var(--t-fast) var(--t-ease); }
+tbody tr:hover { background: var(--t-raised); }
+.n { text-align: right; }
+td.n { white-space: nowrap; }
+.archived { opacity: .5; }
+.scroll { overflow-x: auto; }
+
+.meter { display: inline-block; flex: 0 0 120px; }
+.meter span { background: var(--t-signal); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--t-s3); }
+.shot { width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; background: var(--t-bg); border: 1px solid var(--t-line); border-radius: var(--t-r3); cursor: pointer; }
+.shot:hover { border-color: var(--t-accent); }
+.shot img { width: 100%; height: 100%; object-fit: contain; }
+.viewer { align-items: center; padding: var(--t-s5); }
+.viewer > .stack { max-width: min(1400px, 94vw); background: var(--t-surface); border: 1px solid var(--t-line-strong); border-radius: var(--t-r4); padding: var(--t-s3); }
+.viewer img { max-width: 100%; max-height: 74vh; object-fit: contain; }
+input[type="number"] { width: 90px; }
+.panel-head .row { flex-wrap: nowrap; flex-shrink: 0; }
+
+/* Every clock time and duration is set in the numeral face. */
+.time, .ticks, td.n { font-family: var(--t-font-num); letter-spacing: -.02em; }
+/* A monospaced space is a full figure wide, which pulls "6h 28m" apart. */
+.time, .elapsed, .stats strong, .dial-center strong, .ticks, td.n { word-spacing: -.25em; }

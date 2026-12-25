@@ -1,0 +1,68 @@
+/* Elements and controls. Colour comes only from --t-* roles. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--t-bg); color: var(--t-text); font: 500 14px/20px var(--t-font); font-variant-numeric: tabular-nums; user-select: none; -webkit-font-smoothing: antialiased; }
+ul { padding-left: 18px; }
+li { margin: 4px 0; }
+li::marker { color: var(--t-accent-text); }
+h1 { font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: 14px; font-weight: 700; letter-spacing: -.005em; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--t-signal); outline-offset: 2px; }
+
+input:not([type="checkbox"]), select {
+  background-color: var(--t-bg); border: 1px solid var(--t-line); border-radius: var(--t-r3); padding: 6px 12px; min-height: 34px;
+  transition: border-color var(--t-fast) var(--t-ease), box-shadow var(--t-fast) var(--t-ease);
+}
+input:not([type="checkbox"]):hover, select:hover { border-color: var(--t-line-strong); }
+input:not([type="checkbox"]):focus, select:focus { border-color: var(--t-accent); box-shadow: 0 0 0 3px var(--t-glow); outline: none; }
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 30px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--t-muted) 50%), linear-gradient(135deg, var(--t-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+}
+option { background: var(--t-surface); color: var(--t-text); }
+
+/* Every checkbox is a switch. */
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 36px; height: 20px; border-radius: 99px; cursor: pointer;
+  background: var(--t-line); border: 1px solid var(--t-line-strong); transition: background var(--t-ui) var(--t-ease), border-color var(--t-ui) var(--t-ease);
+}
+input[type="checkbox"]::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 99px; background: var(--t-muted);
+  transition: transform var(--t-ui) var(--t-ease), background var(--t-ui) var(--t-ease);
+}
+input[type="checkbox"]:checked { background: var(--t-accent); border-color: var(--t-accent); }
+input[type="checkbox"]:checked::after { transform: translateX(16px); background: var(--t-on-accent); }
+
+.btn {
+  background: var(--t-surface); border: 1px solid var(--t-line); border-radius: var(--t-r3); padding: 6px 14px; min-height: 34px; cursor: pointer; white-space: nowrap; font-weight: 600;
+  transition: background var(--t-fast) var(--t-ease), border-color var(--t-fast) var(--t-ease), transform var(--t-fast) var(--t-ease), box-shadow var(--t-ui) var(--t-ease);
+}
+.btn:hover:not(:disabled) { background: var(--t-raised); border-color: var(--t-line-strong); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.primary { background: var(--t-accent); border-color: var(--t-accent); color: var(--t-on-accent); font-weight: 700; }
+.btn.primary:hover:not(:disabled) { background: var(--t-accent); border-color: var(--t-accent); box-shadow: 0 0 0 4px var(--t-glow), 0 6px 18px var(--t-glow); }
+.btn.danger { color: var(--t-error); }
+.btn.danger:hover:not(:disabled) { border-color: var(--t-error); }
+
+kbd { font: 700 11px var(--t-font); border: 1px solid var(--t-line); border-bottom-width: 2px; border-radius: var(--t-r1); padding: 0 5px; color: var(--t-muted); }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--t-s2); }
+.stack { display: flex; flex-direction: column; gap: var(--t-s3); }
+.row select, header select { max-width: 240px; }
+.muted { color: var(--t-muted); }
+.meta { font-size: 12px; line-height: 16px; color: var(--t-muted); overflow-wrap: anywhere; }
+.warn { color: var(--t-warn); }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.dot { width: 8px; height: 8px; border-radius: 99px; background: currentColor; display: inline-block; flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 7px; }
+.chip .dot, .legend .dot { width: 10px; height: 10px; }
+details > summary { cursor: pointer; }
+details[open] > summary { margin-bottom: var(--t-s2); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--t-line); border: 3px solid transparent; background-clip: padding-box; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--t-line-strong); background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }

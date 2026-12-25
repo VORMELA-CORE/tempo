@@ -1,0 +1,69 @@
+/* The frame: rail, top bar, overlays and first run. */
+.app { display: grid; grid-template-columns: 196px minmax(0, 1fr); height: 100vh; }
+nav { background: var(--t-surface); border-right: 1px solid var(--t-line); padding: var(--t-s4) var(--t-s3); display: flex; flex-direction: column; min-height: 0; }
+.wordmark { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; padding: 0 var(--t-s2) var(--t-s5); }
+.wordmark svg { flex: none; }
+.onboarding .wordmark { font-size: 18px; padding: 0 0 var(--t-s3); }
+.nav-links { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.nav-glider {
+  position: absolute; left: 0; right: 0; top: 0; height: 36px; border-radius: var(--t-r3); background: var(--t-raised);
+  transition: transform var(--t-slow) var(--t-ease);
+}
+.nav-glider::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--t-signal); }
+nav a { position: relative; display: flex; align-items: center; gap: 11px; height: 36px; padding: 0 var(--t-s3); border-radius: var(--t-r3); color: var(--t-muted); text-decoration: none; font-weight: 600; transition: color var(--t-fast) var(--t-ease); }
+nav a:hover { color: var(--t-text); }
+nav a[aria-current] { color: var(--t-text); }
+nav a[aria-current] svg { color: var(--t-accent-text); }
+.palette-button { margin-top: auto; display: flex; justify-content: space-between; align-items: center; color: var(--t-muted); }
+
+.content { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--t-s3); padding: var(--t-s3) var(--t-s5); border-bottom: 1px solid var(--t-line); }
+header h1 { margin-right: auto; }
+.capsule { flex-wrap: nowrap; background: var(--t-surface); border: 1px solid var(--t-line); border-radius: 99px; padding: 4px 4px 4px 4px; }
+.capsule select { border: 0; background-color: transparent; border-radius: 99px; min-height: 30px; }
+.capsule .btn { border-radius: 99px; min-height: 30px; }
+.capsule.live { border-color: var(--t-accent); box-shadow: 0 0 0 3px var(--t-glow); padding-left: var(--t-s4); gap: var(--t-s3); }
+.running { max-width: 200px; }
+.elapsed { font-family: var(--t-font-num); font-weight: 700; font-size: 16px; min-width: 68px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--t-line); border-radius: 99px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
+.pill.on { color: var(--t-green); }
+.pill.on .dot { background: var(--t-signal); animation: breathe 2.6s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { box-shadow: 0 0 0 0 var(--t-glow); } 50% { box-shadow: 0 0 0 6px var(--t-glow); } }
+
+.page { overflow: auto; flex: 1; padding: var(--t-s5); display: flex; flex-direction: column; gap: var(--t-s4); animation: arrive var(--t-slow) var(--t-ease); }
+.page > * { flex-shrink: 0; }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+
+.scrim { position: fixed; inset: 0; background: rgb(0 0 0 / .55); display: flex; justify-content: center; align-items: flex-start; padding-top: 12vh; animation: fade var(--t-ui) var(--t-ease); }
+.palette { width: min(560px, 90vw); background: var(--t-surface); border: 1px solid var(--t-line-strong); border-radius: var(--t-r4); padding: var(--t-s3); box-shadow: 0 30px 80px var(--t-shadow); animation: pop var(--t-ui) var(--t-ease); }
+.palette input:not([type="checkbox"]) { width: 100%; min-height: 44px; font-size: 16px; }
+.results { max-height: 50vh; overflow: auto; margin-top: var(--t-s2); display: flex; flex-direction: column; gap: 2px; }
+.results button { text-align: left; background: none; border: 0; border-radius: var(--t-r3); padding: 10px 12px; cursor: pointer; font-weight: 600; color: var(--t-muted); }
+.results button:hover, .results button[aria-selected="true"] { background: var(--t-raised); color: var(--t-text); }
+.results button[aria-selected="true"] { box-shadow: inset 3px 0 var(--t-signal); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(-10px) scale(.97); } }
+
+.toast { position: fixed; right: var(--t-s5); bottom: var(--t-s5); max-width: 480px; display: flex; align-items: center; gap: var(--t-s4); background: var(--t-raised); border: 1px solid var(--t-line-strong); border-radius: var(--t-r3); padding: var(--t-s3) var(--t-s3) var(--t-s3) var(--t-s4); box-shadow: 0 16px 40px var(--t-shadow); overflow-wrap: anywhere; user-select: text; animation: rise var(--t-slow) var(--t-ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+.away { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--t-s3); background: linear-gradient(90deg, var(--t-glow), transparent 70%), var(--t-surface); border: 1px solid var(--t-accent); border-radius: var(--t-r3); padding: var(--t-s3) var(--t-s4); }
+
+.onboarding { min-height: 100vh; max-width: 1080px; margin: 0 auto; padding: var(--t-s7) var(--t-s6); display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: var(--t-s7); align-items: center; }
+.onboarding h1 { font-size: 40px; line-height: 44px; letter-spacing: -.035em; }
+.onboarding .start { position: sticky; bottom: 0; background: var(--t-bg); border-top: 1px solid var(--t-line); padding: var(--t-s3) 0; }
+.onboarding .btn { min-height: 44px; padding: 10px 24px; }
+.onboarding .cols { grid-template-columns: 1fr 1fr; gap: var(--t-s3); }
+.onboarding figure { display: flex; flex-direction: column; align-items: center; gap: var(--t-s2); }
+.choice { display: flex; gap: var(--t-s3); align-items: flex-start; cursor: pointer; }
+.choice .meta { display: block; }
+@media (max-width: 900px) { .onboarding { grid-template-columns: 1fr; } .onboarding figure { display: none; } }
+
+/* The smallest window is 900px wide, and the top bar must stay on one line. */
+@media (max-width: 1050px) {
+  .app { grid-template-columns: 172px minmax(0, 1fr); }
+  header { gap: var(--t-s2); padding-inline: var(--t-s4); }
+  .capsule select { max-width: 150px; }
+  .running { max-width: 100px; }
+  .wide-only { display: none; }
+}
